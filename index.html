@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>酷炫 TodoList</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>✨ 酷炫 TodoList</h1>
+            <div class="input-container">
+                <input type="text" id="todoInput" placeholder="添加新的任务..." />
+                <input type="datetime-local" id="todoDateTime" />
+                <div class="priority-select">
+                    <label>
+                        <input type="checkbox" id="todoImportant">
+                        <span>重要</span>
+                    </label>
+                    <label>
+                        <input type="checkbox" id="todoUrgent">
+                        <span>紧急</span>
+                    </label>
+                </div>
+                <select id="todoCategory">
+                    <option value="">无分类</option>
+                    <option value="work">💼 工作</option>
+                    <option value="life">🏠 生活</option>
+                    <option value="study">📚 学习</option>
+                    <option value="health">💪 健康</option>
+                    <option value="other">🎯 其他</option>
+                </select>
+                <button id="addBtn">添加</button>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="搜索任务..." />
+            </div>
+        </header>
+
+        <main>
+            <div class="stats">
+                <span id="totalCount">总计: 0</span>
+                <span id="completedCount">已完成: 0</span>
+                <span id="pendingCount">待完成: 0</span>
+                <span id="overdueCount">已过期: 0</span>
+            </div>
+
+            <div class="filter-container">
+                <div class="filter-group">
+                    <h4>状态筛选</h4>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="all" checked>
+                            <span>全部</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="pending">
+                            <span>待完成</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="completed">
+                            <span>已完成</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="overdue">
+                            <span>已过期</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>优先级筛选</h4>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="urgentImportant">
+                            <span>重要且紧急</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="urgentOnly">
+                            <span>紧急但不重要</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="importantOnly">
+                            <span>重要但不紧急</span>
+                        </label>
+                    </div>
+                </div>
+                <div class="filter-group">
+                    <h4>分类筛选</h4>
+                    <div class="filter-options">
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="work">
+                            <span>💼 工作</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="life">
+                            <span>🏠 生活</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="study">
+                            <span>📚 学习</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="health">
+                            <span>💪 健康</span>
+                        </label>
+                        <label class="filter-checkbox">
+                            <input type="checkbox" data-filter="other">
+                            <span>🎯 其他</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <div class="todo-table-container">
+                <div class="table-header">
+                    <div class="header-cell cell-checkbox">
+                        <input type="checkbox" id="selectAll" title="全选">
+                    </div>
+                    <div class="header-cell cell-content sortable" data-sort="content">
+                        任务内容
+                        <span class="sort-indicator"></span>
+                    </div>
+                    <div class="header-cell cell-priority sortable" data-sort="priority">
+                        重要程度
+                        <span class="sort-indicator"></span>
+                    </div>
+                    <div class="header-cell cell-category sortable" data-sort="category">
+                        分类
+                        <span class="sort-indicator"></span>
+                    </div>
+                    <div class="header-cell cell-deadline sortable" data-sort="deadline">
+                        截止时间
+                        <span class="sort-indicator"></span>
+                    </div>
+                    <div class="header-cell cell-created sortable" data-sort="created">
+                        创建时间
+                        <span class="sort-indicator"></span>
+                    </div>
+                    <div class="header-cell cell-actions">操作</div>
+                </div>
+                <div id="todoList" class="todo-list"></div>
+            </div>
+
+            <div class="actions">
+                <button id="clearCompleted">清除已完成</button>
+                <button id="clearOverdue">清除已过期</button>
+                <button id="clearAll">清除全部</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
